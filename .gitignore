@@ -3,11 +3,16 @@
 *.o
 *.obj
 output/
+.env 
 
-# Temporary OpenRouter API files
+# Temporary LLM API files
 _or_headers.txt
 _or_request.json
 _or_response.json
+_llm_headers.txt
+_llm_request.json
+_llm_response.json
+_llm_httpcode.txt
 
 # Environment / secrets
 .env
