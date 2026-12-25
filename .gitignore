@@ -1,0 +1,14 @@
+# Compiled binaries
+*.exe
+*.o
+*.obj
+output/
+
+# Temporary OpenRouter API files
+_or_headers.txt
+_or_request.json
+_or_response.json
+
+# Environment / secrets
+.env
+.env.*
