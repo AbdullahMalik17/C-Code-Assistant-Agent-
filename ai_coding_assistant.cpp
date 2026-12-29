@@ -1,11 +1,13 @@
 // ============================================================================
 // Project Title : AI Coding Assistant: Multi-Agent Developer Helper Console
 // Course        : BSCS - 1st Semester, Programming Fundamentals (PF)
-// Allowed Headers: <iostream>, <string>, <iomanip>, <cctype>,
+// Students Details 
+// 1. Name : Muhammad Abdullah Athar                            Roll Number : F26BDATS1M02071
+// 2. Name : Aiman Fatima                                       Roll Number : F26BDATS1M02031
+// Headers Files : <iostream>, <string>, <iomanip>, <cctype>,
 //                  <cstdlib>, <fstream>, <cstdio> (for live LLM API calls),
 //                  <windows.h> (for Windows Console colors & UTF-8 headings)
-// Note          : Strictly procedural C++ (structs with data fields only,
-//                 fixed-size arrays, loops, functions, and pass-by-reference).
+// 
 // ============================================================================
 
 #include <iostream>
