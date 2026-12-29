@@ -98,11 +98,11 @@ string clr(const char* code);
 string getTimeGreeting();
 string formatPersonalSubtitle();
 const char* getDomainColor(const string &domain);
-string getTeammateFirstName(const string &domain);
+string getAgentShortName(const string &domain);
 string getDomainFriendlyName(const string &domain);
-string getTeammateIntro(const string &domain);
-string getTeammateThinkingLine(const string &domain, int turnCount);
-string getTeammateSignOff(const string &domain);
+string getAgentIntro(const string &domain);
+string getAgentThinkingLine(const string &domain, int turnCount);
+string getAgentSignOff(const string &domain);
 string getAgentLogName(const string &domain);
 void printHeading(const string &title, const char* borderColor, const string &subtitle = "");
 void printSimpleHeader(const string &title, const char* borderColor,
@@ -209,25 +209,25 @@ int main() {
         cout << "\n";
         string hubSubtitle = formatPersonalSubtitle();
         if (llm.enabled) {
-            printSimpleHeader("Your Coding Studio", CLR_BRIGHT_CYAN,
-                              "\xE2\x97\x8F Live Team", 11, CLR_BRIGHT_GREEN,
+            printSimpleHeader("AI Coding Assistant", CLR_BRIGHT_CYAN,
+                              "\xE2\x97\x8F AI Ready", 10, CLR_BRIGHT_GREEN,
                               hubSubtitle);
         } else {
-            printSimpleHeader("Your Coding Studio", CLR_BRIGHT_CYAN,
+            printSimpleHeader("AI Coding Assistant", CLR_BRIGHT_CYAN,
                               "\xE2\x97\x8B Starter Mode", 14, CLR_BRIGHT_YELLOW,
                               hubSubtitle);
         }
 
         cout << "\n";
         cout << "    " << clr(CLR_BRIGHT_CYAN) << "1." << clr(CLR_RESET)
-             << "  Chat About Anything     " << clr(CLR_DIM)
-             << "(we'll loop in the best teammate)" << clr(CLR_RESET) << "\n";
+             << "  Ask a Question          " << clr(CLR_DIM)
+             << "(auto-routes to the right agent)" << clr(CLR_RESET) << "\n";
         cout << "    " << clr(CLR_BRIGHT_CYAN) << "2." << clr(CLR_RESET)
-             << "  Pick a Teammate         " << clr(CLR_DIM)
-             << "(" << clr(CLR_BRIGHT_CYAN) << "Zara" << clr(CLR_RESET) << clr(CLR_DIM)
-             << ", " << clr(CLR_BRIGHT_GREEN) << "Bilal" << clr(CLR_RESET) << clr(CLR_DIM)
-             << ", " << clr(CLR_BRIGHT_MAGENTA) << "Hamza" << clr(CLR_RESET) << clr(CLR_DIM)
-             << ", or " << clr(CLR_BRIGHT_YELLOW) << "Sara" << clr(CLR_RESET) << clr(CLR_DIM)
+             << "  Choose an Agent         " << clr(CLR_DIM)
+             << "(" << clr(CLR_BRIGHT_CYAN) << "Web" << clr(CLR_RESET) << clr(CLR_DIM)
+             << ", " << clr(CLR_BRIGHT_GREEN) << "App" << clr(CLR_RESET) << clr(CLR_DIM)
+             << ", " << clr(CLR_BRIGHT_MAGENTA) << "Game" << clr(CLR_RESET) << clr(CLR_DIM)
+             << ", or " << clr(CLR_BRIGHT_YELLOW) << "General" << clr(CLR_RESET) << clr(CLR_DIM)
              << ")" << clr(CLR_RESET) << "\n";
         cout << "    " << clr(CLR_BRIGHT_CYAN) << "3." << clr(CLR_RESET)
              << "  Starter Code Library    " << clr(CLR_DIM)
@@ -236,14 +236,14 @@ int main() {
              << "  Save a Code Snippet     " << clr(CLR_DIM)
              << "(keep your own reusable code)" << clr(CLR_RESET) << "\n";
         cout << "    " << clr(CLR_BRIGHT_CYAN) << "5." << clr(CLR_RESET)
-             << "  Today's Coding Recap    " << clr(CLR_DIM)
-             << "(see what we built together)" << clr(CLR_RESET) << "\n";
+             << "  Session Recap           " << clr(CLR_DIM)
+             << "(see what you've built today)" << clr(CLR_RESET) << "\n";
         cout << "    " << clr(CLR_BRIGHT_YELLOW) << "6." << clr(CLR_RESET)
              << "  AI & Profile Settings   " << clr(CLR_DIM)
              << "(API key, model, or your name)" << clr(CLR_RESET) << "\n";
         cout << "\n";
         cout << "    " << clr(CLR_BRIGHT_RED) << "0." << clr(CLR_RESET)
-             << "  Wrap Up & Exit\n\n";
+             << "  Exit\n\n";
 
         cout << "  " << clr(CLR_DIM)
              << "Tip: Pick 0-6, or just type your coding question right here!"
@@ -306,10 +306,10 @@ int main() {
             case 0: {
                 cout << "\n";
                 string farewell = g_userName.empty()
-                    ? "Catch you next time! Happy building!"
-                    : ("Great working with you, " + g_userName + "! Happy building!");
+                    ? "Catch you next time! Happy coding!"
+                    : ("Great working with you, " + g_userName + "! Happy coding!");
                 printSimpleHeader(farewell, CLR_BRIGHT_GREEN, "", 0, CLR_BRIGHT_GREEN,
-                                  "Zara, Bilal, Hamza & Sara are always one run away.");
+                                  "Web, App, Game & General Agents are ready whenever you are.");
                 cout << "\n";
                 break;
             }
@@ -355,7 +355,7 @@ void clearScreen() {
 #endif
 }
 
-// Pauses gently before returning to the main studio hub
+// Pauses gently before returning to the main menu
 void pauseForEnter() {
     cout << "\n" << clr(CLR_DIM) << "  Press Enter whenever you're ready to head back..." << clr(CLR_RESET);
     string dummy = "";
@@ -392,13 +392,13 @@ string getTimeGreeting() {
     return "Coding late tonight";
 }
 
-// Builds a warm personalized subtitle for the main studio header
+// Builds a warm personalized subtitle for the main header
 string formatPersonalSubtitle() {
     string greet = getTimeGreeting();
     if (!g_userName.empty()) {
         return greet + ", " + g_userName + "! What are we building today?";
     }
-    return greet + "! Your friendly dev team for web, apps & games";
+    return greet + "! Friendly Web, App, Game & General coding agents";
 }
 
 // Maps a specialist domain name to its theme color
@@ -418,56 +418,47 @@ const char* getDomainColor(const string &domain) {
     return CLR_BRIGHT_WHITE;
 }
 
-// Maps domain ID to each human teammate's first name
-string getTeammateFirstName(const string &domain) {
+// Maps domain ID to clean short agent name
+string getAgentShortName(const string &domain) {
     if (domain == "Web") {
-        return "Zara";
+        return "Web Agent";
     }
     if (domain == "App") {
-        return "Bilal";
+        return "App Agent";
     }
     if (domain == "Game") {
-        return "Hamza";
+        return "Game Agent";
     }
-    return "Sara";
+    return "General Agent";
 }
 
-// Maps internal domain ID to a warm human teammate title
+// Maps internal domain ID to a clear, simple agent label
 string getDomainFriendlyName(const string &domain) {
-    if (domain == "Web") {
-        return "Zara \xC2\xB7 Web Dev Partner";
-    }
-    if (domain == "App") {
-        return "Bilal \xC2\xB7 Mobile App Partner";
-    }
-    if (domain == "Game") {
-        return "Hamza \xC2\xB7 Game Dev Partner";
-    }
-    return "Sara \xC2\xB7 Coding & Logic Mentor";
+    return getAgentShortName(domain);
 }
 
-// Friendly one-line greeting when a teammate joins the conversation
-string getTeammateIntro(const string &domain) {
+// Friendly one-line greeting when an agent joins the conversation
+string getAgentIntro(const string &domain) {
     string who = g_userName.empty() ? "there" : g_userName;
     if (domain == "Web") {
-        return "Hey " + who + "! Zara here — let's build something clean for the web.";
+        return "Hey " + who + "! Web Agent here — let's build something clean for the web.";
     }
     if (domain == "App") {
-        return "Hey " + who + "! Bilal here — let's get your mobile app feeling smooth.";
+        return "Hey " + who + "! App Agent here — let's get your mobile app feeling smooth.";
     }
     if (domain == "Game") {
-        return "Hey " + who + "! Hamza here — excited to work on your game idea!";
+        return "Hey " + who + "! Game Agent here — let's work on your game!";
     }
-    return "Hi " + who + "! Sara here — let's walk through the code together step by step.";
+    return "Hi " + who + "! General Agent here — let's walk through the code step by step.";
 }
 
 // Natural, varied status lines while waiting for an AI reply
-string getTeammateThinkingLine(const string &domain, int turnCount) {
-    string name = getTeammateFirstName(domain);
+string getAgentThinkingLine(const string &domain, int turnCount) {
+    string name = getAgentShortName(domain);
     if (turnCount == 0) {
         if (domain == "Web") return name + " is sketching out the web solution...";
         if (domain == "App") return name + " is putting together your app layout...";
-        if (domain == "Game") return name + " is working out the game mechanics...";
+        if (domain == "Game") return name + " is working out the game logic...";
         return name + " is thinking through your question...";
     }
     if (turnCount % 2 == 1) {
@@ -477,18 +468,18 @@ string getTeammateThinkingLine(const string &domain, int turnCount) {
 }
 
 // Warm human sign-off when wrapping up a chat
-string getTeammateSignOff(const string &domain) {
+string getAgentSignOff(const string &domain) {
     string suffix = g_userName.empty() ? "!" : (", " + g_userName + "!");
     if (domain == "Web") {
-        return "Zara: Anytime" + suffix + " Shout whenever you want to tweak the UI or API.";
+        return "Web Agent: Anytime" + suffix + " Reach out whenever you want to tweak the UI or API.";
     }
     if (domain == "App") {
-        return "Bilal: Happy to help" + suffix + " Good luck with the app build.";
+        return "App Agent: Happy to help" + suffix + " Good luck with your app.";
     }
     if (domain == "Game") {
-        return "Hamza: That was fun" + suffix + " Keep iterating on that game loop!";
+        return "Game Agent: That was fun" + suffix + " Keep iterating on your game!";
     }
-    return "Sara: Glad we walked through it" + suffix + " Come back anytime you hit a tricky bug.";
+    return "General Agent: Glad we walked through it" + suffix + " Come back anytime you hit a bug.";
 }
 
 // Maps domain ID to internal SessionLog agent identifier
@@ -1289,9 +1280,9 @@ bool loadKeyFromEnvOrFile(LLMConfig &llm) {
 void configureLLM(LLMConfig &llm, bool isStartup) {
     if (isStartup) {
         cout << "\n";
-        printSimpleHeader("Welcome to Your Coding Studio", CLR_BRIGHT_CYAN, "", 0, CLR_BRIGHT_GREEN,
-                          getTimeGreeting() + "! Meet Zara, Bilal, Hamza & Sara.");
-        cout << "\n  Before we dive in, what should the team call you? "
+        printSimpleHeader("AI Coding Assistant", CLR_BRIGHT_CYAN, "", 0, CLR_BRIGHT_GREEN,
+                          getTimeGreeting() + "! Web, App, Game & General Agents.");
+        cout << "\n  Before we dive in, what should we call you? "
              << clr(CLR_DIM) << "(press Enter to skip)" << clr(CLR_RESET) << "\n";
         cout << "  " << clr(CLR_BRIGHT_CYAN) << "Your first name: " << clr(CLR_RESET);
         string nameInput = "";
@@ -1305,7 +1296,7 @@ void configureLLM(LLMConfig &llm, bool isStartup) {
 
         if (loadKeyFromEnvOrFile(llm)) {
             cout << "\n  " << clr(CLR_DIM) << "Found your saved " << llm.provider
-                 << " key — waking up the team..." << clr(CLR_RESET) << flush;
+                 << " key — connecting..." << clr(CLR_RESET) << flush;
             if (!testLLMConnection(llm)) {
                 llm.enabled = false;
                 cout << clr(CLR_BRIGHT_YELLOW)
@@ -1333,7 +1324,7 @@ void configureLLM(LLMConfig &llm, bool isStartup) {
         cout << "  Your display name : " << clr(CLR_BRIGHT_WHITE)
              << (g_userName.empty() ? "(not set)" : g_userName) << clr(CLR_RESET) << "\n\n";
         cout << "    1.  Connect or update AI API key & model\n";
-        cout << "    2.  Change what the team calls you\n";
+        cout << "    2.  Change your display name\n";
         cout << "    3.  Switch to Offline Starter Mode\n";
         cout << "\n    0.  Keep everything as-is & go back\n\n";
 
@@ -1409,7 +1400,7 @@ void configureLLM(LLMConfig &llm, bool isStartup) {
     cout << "\n  " << clr(CLR_DIM) << "Saying hello to " << llm.provider << "..." << clr(CLR_RESET) << "\n";
     if (testLLMConnection(llm)) {
         cout << clr(CLR_BRIGHT_GREEN)
-             << "  \xE2\x97\x8F Everyone's online! Zara, Bilal, Hamza & Sara are ready to chat."
+             << "  \xE2\x97\x8F Connected! Web, App, Game & General Agents are ready to chat."
              << clr(CLR_RESET) << "\n";
     } else {
         cout << clr(CLR_BRIGHT_YELLOW)
@@ -1762,36 +1753,36 @@ bool testLLMConnection(const LLMConfig &llm) {
     return false;
 }
 
-// Returns a warm, conversational human-teammate system prompt for each specialist
+// Returns a warm, conversational system prompt for each specialist agent
 string getSpecialistSystemPrompt(const string &domain) {
     string userContext = g_userName.empty()
-        ? "Speak warmly like a supportive human coding partner pairing with a friend. "
-        : ("You are pairing with " + g_userName +
-           ". Use their name naturally once in a while (not in every message) like a real teammate. ");
+        ? "Speak warmly like a friendly, practical coding partner. "
+        : ("You are helping " + g_userName +
+           ". Use their name naturally once in a while (not in every message). ");
 
     string humanStyle =
         "Use natural, conversational English with contractions. Never sound stiff or say 'As an AI'. "
         "Start by briefly acknowledging what they're building or stuck on in 1-2 friendly sentences, "
         "share clean, ready-to-run code when helpful, explain tricky parts in plain words, "
-        "and end with one casual, helpful next-step idea or follow-up question.";
+        "and end with one simple, helpful next-step idea or follow-up question.";
 
     if (domain == "Web") {
-        return "You are Zara, a warm, upbeat Senior Full-Stack Web Developer (HTML, CSS, JavaScript, "
+        return "You are the Web Agent, a friendly Senior Full-Stack Web Developer (HTML, CSS, JavaScript, "
                "TypeScript, React, Next.js, Tailwind CSS, Node.js, and REST APIs). " +
                userContext + humanStyle;
     }
     if (domain == "App") {
-        return "You are Bilal, a friendly, practical Mobile App Developer (Flutter, Android/Kotlin, "
-               "iOS/Swift, smooth mobile UI, forms, and state management). " +
+        return "You are the App Agent, a friendly Mobile App Developer (Flutter, Android/Kotlin, "
+               "iOS/Swift, mobile UI, forms, and state management). " +
                userContext + humanStyle;
     }
     if (domain == "Game") {
-        return "You are Hamza, an enthusiastic Indie Game Developer (C++, Unity, Godot, 2D/3D game loops, "
-               "physics, feel, collisions, and scoring systems). " +
+        return "You are the Game Agent, an enthusiastic Game Developer (C++, Unity, Godot, 2D/3D game loops, "
+               "physics, collisions, and scoring systems). " +
                userContext + humanStyle;
     }
-    return "You are Sara, a patient, encouraging Software Engineer and CS Mentor (C++, Python, Java, SQL, "
-           "data structures, algorithms, debugging, and core programming concepts). " +
+    return "You are the General Agent, a patient Software Engineer and Coding Mentor (C++, Python, Java, SQL, "
+           "data structures, algorithms, debugging, and core CS concepts). " +
            userContext + humanStyle;
 }
 
@@ -1871,8 +1862,8 @@ void saveReplySnippetToLibrary(CodeTemplate templates[], int &templateCount,
          << clr(CLR_RESET);
 }
 
-// Runs a live AI answer + natural multi-turn conversation loop with the active teammate.
-// Supports 'save' (save code to library), 'switch' (bring in another teammate), and warm sign-offs.
+// Runs a live AI answer + natural multi-turn conversation loop with the active agent.
+// Supports 'save' (save code to library), 'switch' (switch agent), and warm sign-offs.
 int runLiveAgentChat(const LLMConfig &llm, string &domain,
                      const string &initialPrompt,
                      CodeTemplate templates[], int &templateCount) {
@@ -1885,7 +1876,7 @@ int runLiveAgentChat(const LLMConfig &llm, string &domain,
     bool firstTurn = true;
 
     cout << "\n  " << clr(getDomainColor(domain)) << "\xE2\x97\x8F "
-         << clr(CLR_RESET) << clr(CLR_DIM) << getTeammateIntro(domain)
+         << clr(CLR_RESET) << clr(CLR_DIM) << getAgentIntro(domain)
          << clr(CLR_RESET) << "\n";
 
     while (true) {
@@ -1896,7 +1887,7 @@ int runLiveAgentChat(const LLMConfig &llm, string &domain,
         string errorMsg = "";
         int httpCode = 0;
 
-        string thinkingMsg = getTeammateThinkingLine(domain, turnCount);
+        string thinkingMsg = getAgentThinkingLine(domain, turnCount);
         cout << "\n  " << clr(CLR_DIM) << thinkingMsg << clr(CLR_RESET) << flush;
 
         bool ok = callLLMChat(llm, systemPrompt, history, historyCount,
@@ -1937,7 +1928,7 @@ int runLiveAgentChat(const LLMConfig &llm, string &domain,
         while (true) {
             cout << "\n  " << clr(CLR_BRIGHT_CYAN)
                  << (g_userName.empty() ? "You" : g_userName) << " "
-                 << clr(CLR_DIM) << "(ask follow-up \xC2\xB7 'save' code \xC2\xB7 'switch' teammate \xC2\xB7 Enter to finish)"
+                 << clr(CLR_DIM) << "(ask follow-up \xC2\xB7 'save' code \xC2\xB7 'switch' agent \xC2\xB7 Enter to finish)"
                  << clr(CLR_RESET) << clr(CLR_BRIGHT_CYAN) << ": " << clr(CLR_RESET);
 
             string followUp = "";
@@ -1950,7 +1941,7 @@ int runLiveAgentChat(const LLMConfig &llm, string &domain,
             if (followUp.empty() || lowerFollow == "done" || lowerFollow == "back" ||
                 lowerFollow == "menu" || lowerFollow == "bye" || lowerFollow == "thanks" ||
                 lowerFollow == "thank you" || lowerFollow == "thx") {
-                cout << "\n  " << clr(getDomainColor(domain)) << getTeammateSignOff(domain)
+                cout << "\n  " << clr(getDomainColor(domain)) << getAgentSignOff(domain)
                      << clr(CLR_RESET) << "\n";
                 return totalLines;
             }
@@ -1961,16 +1952,16 @@ int runLiveAgentChat(const LLMConfig &llm, string &domain,
             }
 
             if (lowerFollow == "switch") {
-                cout << "\n  Who should jump into the chat?\n";
-                cout << "    1. Zara (Web)   2. Bilal (App)   3. Hamza (Game)   4. Sara (General)\n";
-                int nextPick = readIntInRange("  Pick a teammate (1-4): ", 1, 4);
+                cout << "\n  Which agent should take over?\n";
+                cout << "    1. Web Agent   2. App Agent   3. Game Agent   4. General Agent\n";
+                int nextPick = readIntInRange("  Pick an agent (1-4): ", 1, 4);
                 if (nextPick == 1) domain = "Web";
                 else if (nextPick == 2) domain = "App";
                 else if (nextPick == 3) domain = "Game";
                 else domain = "General";
 
                 cout << "  " << clr(getDomainColor(domain)) << "\xE2\x97\x8F "
-                     << getTeammateIntro(domain) << clr(CLR_RESET) << "\n";
+                     << getAgentIntro(domain) << clr(CLR_RESET) << "\n";
                 continue;
             }
 
@@ -2031,18 +2022,18 @@ string routePromptWithLLM(const LLMConfig &llm, const string &userPrompt, bool &
 }
 
 // ============================================================================
-// ORCHESTRATOR AGENT (Analyzes prompt, computes confidence, routes to teammate)
+// ORCHESTRATOR AGENT (Analyzes prompt, computes confidence, routes to agent)
 // ============================================================================
 void runOrchestrator(CodeTemplate templates[], int &templateCount,
                      SessionLog logs[], int &logCount, const LLMConfig &llm,
                      const string &prefilledPrompt) {
     cout << "\n";
     if (llm.enabled) {
-        printSimpleHeader("Chat With Your Coding Team", CLR_BRIGHT_CYAN,
-                          "\xE2\x97\x8F Live Team", 11, CLR_BRIGHT_GREEN,
-                          "Tell us what you're building — we'll loop in a teammate");
+        printSimpleHeader("Ask a Question", CLR_BRIGHT_CYAN,
+                          "\xE2\x97\x8F AI Ready", 10, CLR_BRIGHT_GREEN,
+                          "Tell me what you're building and I'll pick the right agent");
     } else {
-        printSimpleHeader("Chat With Your Coding Team", CLR_BRIGHT_YELLOW,
+        printSimpleHeader("Ask a Question", CLR_BRIGHT_YELLOW,
                           "\xE2\x97\x8B Starter Mode", 14, CLR_BRIGHT_YELLOW,
                           "Describe what you're building to match a starter template");
     }
@@ -2066,7 +2057,7 @@ void runOrchestrator(CodeTemplate templates[], int &templateCount,
     // Step 1: Try real LLM routing if an API key is active
     bool routedByLLM = false;
     if (llm.enabled) {
-        cout << "  " << clr(CLR_DIM) << "Finding the best teammate for this..."
+        cout << "  " << clr(CLR_DIM) << "Routing to the best agent..."
              << clr(CLR_RESET) << flush;
     }
     string llmDomain = routePromptWithLLM(llm, rawPrompt, routedByLLM);
@@ -2134,10 +2125,10 @@ void runOrchestrator(CodeTemplate templates[], int &templateCount,
     int finalChoice = recommendedChoice;
     double loggedConfidence = confidence;
 
-    // In Starter (Offline) Mode, let the user confirm or pick another teammate warmly
+    // In Starter (Offline) Mode, let the user confirm or pick another agent
     if (!llm.enabled) {
         cout << "\n";
-        cout << "  " << clr(CLR_BOLD) << "Suggested Teammate: " << clr(CLR_RESET)
+        cout << "  " << clr(CLR_BOLD) << "Suggested Agent: " << clr(CLR_RESET)
              << clr(getDomainColor(winningDomain)) << getDomainFriendlyName(winningDomain)
              << clr(CLR_RESET)
              << clr(CLR_DIM) << "  (" << fixed << setprecision(0)
@@ -2145,16 +2136,16 @@ void runOrchestrator(CodeTemplate templates[], int &templateCount,
         cout << clr(CLR_DIM);
         printDivider('-', TABLE_WIDTH);
         cout << clr(CLR_RESET);
-        cout << "  1. Continue with " << getTeammateFirstName(winningDomain) << "\n";
-        cout << "  2. Switch to a different teammate (Zara / Bilal / Hamza)\n\n";
+        cout << "  1. Continue with " << getAgentShortName(winningDomain) << "\n";
+        cout << "  2. Switch to a different agent (Web / App / Game)\n\n";
         int routeOption = readIntInRange("  Sound good? (1-2): ", 1, 2);
 
         if (routeOption == 2) {
             cout << "\n";
-            cout << "    1. Zara  \xC2\xB7 Web Dev Partner     (HTML, CSS, JS, APIs)\n";
-            cout << "    2. Bilal \xC2\xB7 Mobile App Partner  (Flutter, Android, iOS)\n";
-            cout << "    3. Hamza \xC2\xB7 Game Dev Partner    (2D/3D, physics, scoring)\n\n";
-            finalChoice = readIntInRange("  Who would you like to pair with? (1-3): ", 1, 3);
+            cout << "    1. Web Agent   (HTML, CSS, JS, React, APIs)\n";
+            cout << "    2. App Agent   (Flutter, Android, iOS)\n";
+            cout << "    3. Game Agent  (2D/3D, Unity, Godot, C++)\n\n";
+            finalChoice = readIntInRange("  Which agent? (1-3): ", 1, 3);
             loggedConfidence = 100.0;
         }
     }
@@ -2175,12 +2166,12 @@ void runOrchestrator(CodeTemplate templates[], int &templateCount,
     if (generatedLoc > 0) {
         recordSessionLog(logs, logCount, rawPrompt, getAgentLogName(activeDomain),
                          loggedConfidence, generatedLoc);
-        cout << clr(CLR_DIM) << "  Added to Today's Coding Recap." << clr(CLR_RESET) << "\n";
+        cout << clr(CLR_DIM) << "  Added to your Session Recap." << clr(CLR_RESET) << "\n";
     }
 }
 
 // ============================================================================
-// SPECIALIST AGENTS (Live Teammate Chat + friendly offline starter fallback)
+// SPECIALIST AGENTS (Live Agent Chat + friendly offline starter fallback)
 // ============================================================================
 int runSpecialistWorkflow(CodeTemplate templates[], int &templateCount,
                           string &domain, string agentName, string userPrompt,
@@ -2188,12 +2179,12 @@ int runSpecialistWorkflow(CodeTemplate templates[], int &templateCount,
     (void)agentName;
     string lowerPrompt = toLowerCase(userPrompt);
 
-    // Step 2: Let the teammate chat directly via the live LLM
+    // Step 2: Let the specialist agent chat directly via the live LLM
     if (llm.enabled) {
         bool useLive = autoLive;
         if (!autoLive) {
-            cout << "  1. Chat live with " << getTeammateFirstName(domain) << "\n";
-            cout << "  2. Browse " << getTeammateFirstName(domain) << "'s offline starter templates\n";
+            cout << "  1. Chat live with " << getAgentShortName(domain) << "\n";
+            cout << "  2. Browse " << getAgentShortName(domain) << " offline starter templates\n";
             int modeChoice = readIntInRange("  How would you like to work? (1-2): ", 1, 2);
             useLive = (modeChoice == 1);
         }
@@ -2204,22 +2195,22 @@ int runSpecialistWorkflow(CodeTemplate templates[], int &templateCount,
                 return liveLines;
             }
             if (domain == "General") {
-                cout << "  Sara needs an active AI connection for open-ended coding chat (see Option 6).\n";
+                cout << "  General Agent needs an active AI connection for open-ended chat (see Option 6).\n";
                 return 0;
             }
-            cout << clr(CLR_DIM) << "  Pulling up " << getTeammateFirstName(domain)
-                 << "'s offline starter templates instead...\n" << clr(CLR_RESET);
+            cout << clr(CLR_DIM) << "  Pulling up " << getAgentShortName(domain)
+                 << " offline starter templates instead...\n" << clr(CLR_RESET);
         }
     }
 
     cout << "\n";
     printSimpleHeader(getDomainFriendlyName(domain), getDomainColor(domain),
                       "\xE2\x97\x8B Starter Mode", 14, CLR_BRIGHT_YELLOW,
-                      getTeammateFirstName(domain) + "'s ready-to-customize starter code");
+                      "Pick a ready-to-customize starter template");
     cout << "\n";
-    cout << "  " << clr(getDomainColor(domain)) << getTeammateFirstName(domain) << ": "
+    cout << "  " << clr(getDomainColor(domain)) << getAgentShortName(domain) << ": "
          << clr(CLR_RESET)
-         << "\"We're offline right now, so I pulled my starter templates for you!\"\n\n";
+         << "\"We're offline right now, so here are my starter templates for you!\"\n\n";
 
     // Find best matching template in this domain so we can highlight it warmly
     int bestId = -1;
@@ -2280,8 +2271,7 @@ int runSpecialistWorkflow(CodeTemplate templates[], int &templateCount,
             cout << "  Hmm, couldn't find #" << chosenId << " — pick one of the IDs above.\n";
         } else if (templates[idx].domain != domain) {
             cout << "  Template #" << chosenId << " belongs to "
-                 << getTeammateFirstName(templates[idx].domain) << "'s "
-                 << templates[idx].domain << " collection.\n";
+                 << getAgentShortName(templates[idx].domain) << ".\n";
         } else {
             selectedIndex = idx;
         }
@@ -2295,7 +2285,7 @@ int runSpecialistWorkflow(CodeTemplate templates[], int &templateCount,
     int generatedLoc = countLines(generatedCode);
 
     cout << "\n";
-    cout << "  " << clr(getDomainColor(domain)) << getTeammateFirstName(domain) << ": "
+    cout << "  " << clr(getDomainColor(domain)) << getAgentShortName(domain) << ": "
          << clr(CLR_RESET) << "\"Here's your customized "
          << clr(CLR_BOLD) << templates[selectedIndex].title << clr(CLR_RESET)
          << " for " << clr(CLR_BRIGHT_WHITE) << customName << clr(CLR_RESET)
@@ -2331,39 +2321,39 @@ int generalSpecialistAgent(CodeTemplate templates[], int &templateCount,
     if (!llm.enabled) {
         cout << "\n";
         printHeading(getDomainFriendlyName("General"), CLR_BRIGHT_YELLOW,
-                     "Connect a live AI key so Sara can walk through custom questions");
-        cout << "\n  Sara handles open-ended C++, Python, DSA, and debugging conversations.\n";
-        cout << "  Pop over to Option 6 (AI & Profile Settings) to paste a free Gemini, Groq, or OpenRouter key!\n";
+                     "Connect a live AI key for open-ended coding & CS questions");
+        cout << "\n  General Agent handles custom C++, Python, DSA, and debugging conversations.\n";
+        cout << "  Go to Option 6 (AI & Profile Settings) to connect a Gemini, Groq, or OpenRouter key!\n";
         return 0;
     }
     string domain = "General";
     return runSpecialistWorkflow(templates, templateCount, domain, "General Specialist", userPrompt, llm, true);
 }
 
-// Menu Option 2: Talk directly to a chosen teammate
+// Menu Option 2: Talk directly to a chosen specialist agent
 void directSpecialistConsult(CodeTemplate templates[], int &templateCount,
                              SessionLog logs[], int &logCount, const LLMConfig &llm) {
     cout << "\n";
-    printSimpleHeader("Meet Your Coding Team", CLR_BRIGHT_CYAN, "", 0, CLR_BRIGHT_GREEN,
-                      "Pick who you'd like to pair up with right now");
+    printSimpleHeader("Choose an Agent", CLR_BRIGHT_CYAN, "", 0, CLR_BRIGHT_GREEN,
+                      "Pick which coding agent you'd like to talk to");
     cout << "\n";
     cout << "    " << clr(CLR_BRIGHT_CYAN) << "1." << clr(CLR_RESET)
-         << "  Zara   \xC2\xB7 Web Dev Partner       " << clr(CLR_DIM)
+         << "  Web Agent      " << clr(CLR_DIM)
          << "(HTML, CSS, JS, React, Next.js, APIs)" << clr(CLR_RESET) << "\n";
     cout << "    " << clr(CLR_BRIGHT_GREEN) << "2." << clr(CLR_RESET)
-         << "  Bilal  \xC2\xB7 Mobile App Partner    " << clr(CLR_DIM)
-         << "(Flutter, Android, iOS, smooth UI)" << clr(CLR_RESET) << "\n";
+         << "  App Agent      " << clr(CLR_DIM)
+         << "(Flutter, Android, iOS, mobile UI)" << clr(CLR_RESET) << "\n";
     cout << "    " << clr(CLR_BRIGHT_MAGENTA) << "3." << clr(CLR_RESET)
-         << "  Hamza  \xC2\xB7 Game Dev Partner      " << clr(CLR_DIM)
+         << "  Game Agent     " << clr(CLR_DIM)
          << "(2D/3D, Unity, Godot, C++, physics)" << clr(CLR_RESET) << "\n";
     cout << "    " << clr(CLR_BRIGHT_YELLOW) << "4." << clr(CLR_RESET)
-         << "  Sara   \xC2\xB7 Coding & Logic Mentor " << clr(CLR_DIM)
+         << "  General Agent  " << clr(CLR_DIM)
          << "(C++, Python, DSA, debugging, CS)" << clr(CLR_RESET) << "\n";
     cout << "\n";
     cout << "    " << clr(CLR_BRIGHT_RED) << "0." << clr(CLR_RESET)
-         << "  Back to Studio\n\n";
+         << "  Back to Menu\n\n";
 
-    int pick = readIntInRange("  Who would you like to chat with? (0-4): ", 0, 4);
+    int pick = readIntInRange("  Which agent would you like to chat with? (0-4): ", 0, 4);
     if (pick == 0) {
         return;
     }
@@ -2373,7 +2363,7 @@ void directSpecialistConsult(CodeTemplate templates[], int &templateCount,
     else if (pick == 3) activeDomain = "Game";
     else if (pick == 4) activeDomain = "General";
 
-    string askPrompt = "\n  What would you like to ask " + getTeammateFirstName(activeDomain) + "? ";
+    string askPrompt = "\n  What would you like to ask " + getAgentShortName(activeDomain) + "? ";
     string userPrompt = readNonEmptyLine(askPrompt);
     if (userPrompt.empty()) {
         return;
@@ -2389,7 +2379,7 @@ void directSpecialistConsult(CodeTemplate templates[], int &templateCount,
 
     if (generatedLoc > 0) {
         recordSessionLog(logs, logCount, userPrompt, getAgentLogName(activeDomain), 100.0, generatedLoc);
-        cout << clr(CLR_DIM) << "  Added to Today's Coding Recap." << clr(CLR_RESET) << "\n";
+        cout << clr(CLR_DIM) << "  Added to your Session Recap." << clr(CLR_RESET) << "\n";
     }
 }
 
@@ -2593,14 +2583,14 @@ void showSessionReport(const SessionLog logs[], int logCount) {
     string recapSub = g_userName.empty()
         ? "Everything we've brainstormed & built together this session"
         : ("Look at everything you've built today, " + g_userName + "!");
-    printSimpleHeader("Today's Coding Recap", CLR_BRIGHT_MAGENTA, "", 0, CLR_BRIGHT_GREEN,
+    printSimpleHeader("Session Recap", CLR_BRIGHT_MAGENTA, "", 0, CLR_BRIGHT_GREEN,
                       recapSub);
     cout << "\n";
 
     if (logCount == 0) {
-        cout << "  Our session board is still blank!\n";
+        cout << "  Nothing recorded yet!\n";
         cout << clr(CLR_DIM)
-             << "  Ask a question right from the main screen or pick a teammate to get rolling."
+             << "  Ask a question right from the main screen or choose an agent to get started."
              << clr(CLR_RESET) << "\n";
         return;
     }
@@ -2642,38 +2632,38 @@ void showSessionReport(const SessionLog logs[], int logCount) {
          << clr(CLR_DIM) << " (" << logs[maxLocIndex].generatedLoc << " lines)"
          << clr(CLR_RESET) << "\n\n";
 
-    cout << "    Zara (Web)     ";
+    cout << "    Web Agent     ";
     printBar(webCount, logCount, 12, CLR_BRIGHT_CYAN);
     cout << "  " << webCount << "\n";
-    cout << "    Bilal (App)    ";
+    cout << "    App Agent     ";
     printBar(appCount, logCount, 12, CLR_BRIGHT_GREEN);
     cout << "  " << appCount << "\n";
-    cout << "    Hamza (Game)   ";
+    cout << "    Game Agent    ";
     printBar(gameCount, logCount, 12, CLR_BRIGHT_MAGENTA);
     cout << "  " << gameCount << "\n";
-    cout << "    Sara (General) ";
+    cout << "    General Agent ";
     printBar(generalCount, logCount, 12, CLR_BRIGHT_YELLOW);
     cout << "  " << generalCount << "\n\n";
 
     cout << "  " << left
          << setw(4) << "#"
-         << setw(30) << "What You Worked On"
-         << setw(21) << "Teammate"
+         << setw(31) << "What You Worked On"
+         << setw(20) << "Agent"
          << "Lines\n";
     cout << clr(CLR_DIM);
     printDivider('-', TABLE_WIDTH);
     cout << clr(CLR_RESET);
 
     for (int i = 0; i < logCount; i++) {
-        string shortHelper = "Sara (General)";
-        if (logs[i].assignedAgent == "Web Specialist") shortHelper = "Zara (Web)";
-        else if (logs[i].assignedAgent == "App Specialist") shortHelper = "Bilal (App)";
-        else if (logs[i].assignedAgent == "Game Specialist") shortHelper = "Hamza (Game)";
+        string shortHelper = "General Agent";
+        if (logs[i].assignedAgent == "Web Specialist") shortHelper = "Web Agent";
+        else if (logs[i].assignedAgent == "App Specialist") shortHelper = "App Agent";
+        else if (logs[i].assignedAgent == "Game Specialist") shortHelper = "Game Agent";
 
         cout << "  " << left
              << setw(4) << logs[i].queryId
-             << setw(30) << truncateText(logs[i].prompt, 28)
-             << setw(21) << shortHelper
+             << setw(31) << truncateText(logs[i].prompt, 29)
+             << setw(20) << shortHelper
              << logs[i].generatedLoc << "\n";
     }
 
