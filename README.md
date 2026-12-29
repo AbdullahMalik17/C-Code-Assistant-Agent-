@@ -1,31 +1,32 @@
-# AI Coding Assistant: Multi-Agent Developer Helper Console
+# AI Coding Assistant: Your Personal Coding Studio
 
-A procedural C++ console application featuring a **multi-agent orchestrator**, **live multi-provider LLM answers (OpenRouter, Google Gemini, Groq, OpenAI)**, **multi-turn follow-up chat**, an **offline starter template library**, and **colored Unicode box-drawing headings** on Windows.
+A procedural C++ console application designed to feel like **pairing with friendly human developer teammates** rather than navigating a rigid menu. Features **automatic teammate routing**, **live multi-provider LLM chat (OpenRouter, Google Gemini, Groq, OpenAI)**, **personal greetings & name memory**, **in-chat code saving & teammate switching**, and an **offline Starter Code Library**.
 
 ---
 
-## Features
+## What Makes It Feel Human
 
-- **Orchestrator & Auto-Routing:** Analyzes your prompt using the live LLM (or offline keyword scoring fallback) and immediately routes it to the right specialist agent.
-- **2-Step Real LLM Handoff (Zero Extra Friction):**
-  1. **Orchestrator Call:** Classifies your request as `WEB`, `APP`, `GAME`, or `GENERAL`.
-  2. **Immediate Specialist Answer + Follow-Up Chat:** Hands off straight to the specialist agent, prints the real LLM answer with line numbers, and keeps **multi-turn conversation memory** (`20` messages) so you can ask follow-up questions.
-- **4 Specialist Agents:**
-  - **Web Specialist** (`Cyan`) — HTML, CSS, JavaScript, React, Node.js, REST APIs
-  - **App Specialist** (`Green`) — Flutter, Android/Kotlin, iOS/Swift, mobile UI & state management
-  - **Game Specialist** (`Magenta`) — C++, Unity, Godot, game loops, physics, collision, scoring
-  - **General Specialist** (`Yellow`) — C++, Python, Java, SQL, DSA, debugging, CS concepts
-- **Multi-Provider API Key Auto-Detection & Live Test:**
+- **Conversational Studio Hub:** Pick a menu number (`0-6`) **or just type your coding question directly at the main `>` prompt** — no extra clicks required.
+- **Personal Time-of-Day Greeting & Name Memory:** Greets you naturally based on your local clock (*Good morning / Good afternoon / Good evening / Coding late tonight*) and optionally remembers your first name across chats and recaps.
+- **4 Named Coding Teammates (With Distinct Voices):**
+  - **Zara · Web Dev Partner** (`Cyan`) — HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, REST APIs
+  - **Bilal · Mobile App Partner** (`Green`) — Flutter, Android/Kotlin, iOS/Swift, mobile UI, forms & state management
+  - **Hamza · Game Dev Partner** (`Magenta`) — C++, Unity, Godot, 2D/3D game loops, physics, collisions & scoring
+  - **Sara · Coding & Logic Mentor** (`Yellow`) — C++, Python, Java, SQL, DSA, debugging & core CS concepts
+- **Natural Multi-Turn Chat Shortcuts:**
+  - Ask follow-up questions freely (`20`-message conversation memory).
+  - Type `save` right inside a chat to save the latest code block directly into your **Starter Code Library**.
+  - Type `switch` mid-conversation to bring another teammate into the same chat thread.
+  - Type `thanks`, `bye`, `done`, or press `Enter` for a warm teammate sign-off.
+- **Multi-Provider API Key Auto-Detection & Safe Settings:**
   - Paste any supported key and it automatically detects the provider, endpoint, and default model:
     - **OpenRouter:** `sk-or-...` (`openrouter/auto`)
     - **Google Gemini:** `AIza...` (`gemini-2.5-flash`)
     - **Groq:** `gsk_...` (`llama-3.3-70b-versatile`)
     - **OpenAI:** `sk-...` (`gpt-4o-mini`)
-  - Automatically loads keys from environment variables (`OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`) or a local `.env` file (with optional `LLM_MODEL`).
-  - Runs a **live connection test** right after you enter a key and reports clear HTTP status errors (`401`, `402`, `404`, `429`).
-- **Offline Template Library & Custom Snippets:** Includes 9 starter templates (3 Web, 3 App, 3 Game) with `{{NAME}}` customization, keyword search, and the ability to add custom templates.
-- **Session History & Analytics:** Tracks handled queries, assigned agent, confidence score, lines of code (LOC), domain usage breakdown, and estimated minutes saved.
-- **Styled Console UI:** Uses `<windows.h>` to enable UTF-8 box-drawing headings (`╔═╗`, `║`, `╚═╝`), ANSI colors, and a line-numbered code viewer.
+  - Loads keys automatically from environment variables (`OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`) or a local `.env` file (with optional `LLM_MODEL`).
+- **Friendly Offline Starter Mode:** Works out of the box without internet or an API key — teammates introduce 9 customizable `{{NAME}}` starter templates and highlight the `★ Best fit` for your prompt.
+- **Today's Coding Recap:** Celebrates your session progress, lines of code crafted, biggest build of the day, estimated time saved, and teammate activity bars.
 
 ---
 
@@ -110,12 +111,14 @@ C-Code-Assistant-Agent-/
 
 ---
 
-## Main Menu Options
+## Studio Hub Options
 
-1. **Ask AI Coding Assistant** — Orchestrator analysis + automatic handoff + live follow-up chat
-2. **Directly Consult a Specialist Agent** — Jump straight to Web, App, Game, or General Specialist
-3. **Browse or Search Code Template Library** — Filter by domain, keyword, or template ID
-4. **Add Custom Code Snippet to Library** — Save your own `{{NAME}}` templates
-5. **View Session History & Productivity Analytics** — Summary table and LOC stats
-6. **Configure AI API Key / Provider / Model** — Add, verify, or switch providers/models anytime
-0. **Exit Program**
+> **Tip:** From the main `>` prompt, you can either type an option number (`0-6`) **or** type any coding question directly!
+
+1. **Chat About Anything** — Automatic teammate matching + live multi-turn conversation
+2. **Pick a Teammate** — Pair directly with **Zara** (Web), **Bilal** (App), **Hamza** (Game), or **Sara** (General)
+3. **Starter Code Library** — Browse, filter, and search ready-to-use templates
+4. **Save a Code Snippet** — Add your own `{{NAME}}` templates (or type `save` during live chat)
+5. **Today's Coding Recap** — Personal session summary, biggest build, and teammate breakdown
+6. **AI & Profile Settings** — Update your display name, connect/change API keys, or switch to Starter Mode
+0. **Wrap Up & Exit** — Or simply type `bye` / `exit`
