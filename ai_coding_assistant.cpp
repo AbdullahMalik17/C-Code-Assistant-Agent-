@@ -1531,10 +1531,10 @@ bool testLLMConnection(const LLMConfig &llm) {
 }
 
 // Returns the domain-specific system prompt for each specialist agent
-string getSpecialistSystemPrompt(const string &domain) {
+ getSpecialistSystemPrompt(const string &domain) {
     if (domain == "Web") {
         return "You are the Web Specialist Agent (Senior Full-Stack Web Developer: "
-               "HTML, CSS, JavaScript, React, Node.js, REST APIs). "
+               "HTML, CSS, JavaScript, React, Node.js, REST APIs , Next.js , Tailwind CSS and TypeScript). "
                "Answer the user's question clearly, concisely, and accurately with "
                "clean, ready-to-use code when helpful.";
     }
@@ -1546,7 +1546,7 @@ string getSpecialistSystemPrompt(const string &domain) {
     }
     if (domain == "Game") {
         return "You are the Game Specialist Agent (Senior Game Developer: "
-               "C++, Unity, Godot, game loops, physics, collision, scoring). "
+               "C++, Unity, stringGodot, game loops, physics, collision, scoring). "
                "Answer the user's question clearly, concisely, and accurately with "
                "clean, ready-to-use code when helpful.";
     }
